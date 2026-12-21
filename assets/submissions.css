@@ -1,0 +1,54 @@
+/* Neutral standalone defaults; buttons and shared dialog receive the selected
+   display's sanitized appearance tokens. No Electric-specific decoration. */
+.wocet-leave-testimonial,.wocet-submission-dialog{
+  --woct-form-bg:var(--woct-bg,#fff);
+  --woct-form-surface:var(--woct-surface,#f1f5f9);
+  --woct-form-text:var(--woct-text,#1e293b);
+  --woct-form-muted:var(--woct-muted,#475569);
+  --woct-form-accent:var(--woct-accent,#334155);
+  --woct-form-border:var(--woct-border,#cbd5e1);
+  --woct-form-control-radius:var(--woct-control-radius,8px);
+}
+.wocet-leave-testimonial{display:inline-flex!important;justify-content:center;align-items:center;padding:10px 18px!important;border:1px solid var(--woct-form-accent)!important;border-radius:var(--woct-form-control-radius)!important;background:var(--woct-form-accent)!important;color:var(--woct-form-button-text,#fff)!important;font:inherit;font-family:var(--woct-font,inherit);font-size:14px;font-weight:600;cursor:pointer;line-height:1.3;box-shadow:none!important;min-height:42px}
+.wocet-leave-testimonial:hover,.wocet-submission-submit:hover:not(:disabled){filter:brightness(.92)}
+.wocet-leave-testimonial:focus-visible,.wocet-submission-dialog :focus-visible{outline:2px solid var(--woct-form-accent);outline-offset:3px}
+#wocet-auto-placement{text-align:center;margin:16px auto}.wocet-auto-inline{display:inline-flex!important;margin:0 0 0 12px!important}.wocet-auto-neighbor{display:inline-block!important;margin:0 0 0 12px!important;vertical-align:middle}.wocet-load-more-neighbor{display:inline-block!important;vertical-align:middle}
+.wocet-dialog-open{overflow:hidden}
+.wocet-submission-dialog{box-sizing:border-box;width:min(540px,calc(100% - 28px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:0;border:var(--woct-border-width,1px) solid var(--woct-form-border);border-radius:var(--woct-radius,12px);background:var(--woct-form-bg);color:var(--woct-form-text);box-shadow:var(--woct-shadow,0 20px 65px #0003);font:inherit;font-family:var(--woct-font,inherit);color-scheme:var(--woct-form-scheme,light)}
+.wocet-submission-dialog *{box-sizing:border-box}
+.wocet-submission-dialog:not([open]){display:none}
+.wocet-submission-dialog::backdrop{background:rgba(15,23,42,.58);backdrop-filter:blur(3px)}
+.wocet-submission-inner{position:relative;padding:clamp(18px,var(--woct-padding,24px),36px)}
+.wocet-submission-dialog h2{color:var(--woct-form-text);font-family:inherit;font-size:clamp(20px,calc(var(--woct-name-size,16px) + 6px),30px);line-height:1.25;margin:0 36px 8px 0}
+.wocet-submission-dialog p{font-size:var(--woct-role-size,14px);color:var(--woct-form-muted);margin:0 0 16px}
+.wocet-submission-close{position:absolute;right:16px;top:16px;width:34px;height:34px;padding:0!important;border:1px solid var(--woct-form-border)!important;border-radius:var(--woct-form-control-radius);background:var(--woct-form-surface)!important;color:var(--woct-form-text)!important;font-size:24px;line-height:1;cursor:pointer}
+.wocet-submission-form{display:grid;gap:14px;margin:0}
+.wocet-submission-form label,.wocet-submission-form legend{font-family:inherit;font-size:var(--woct-role-size,14px);font-weight:600;color:var(--woct-form-text);margin:0}
+.wocet-submission-form label>input:not([type=checkbox]):not([type=radio]),.wocet-submission-form select,.wocet-submission-form textarea{display:block;width:100%;max-width:100%;margin:5px 0 0;padding:10px 12px;border:1px solid var(--woct-form-border);border-radius:var(--woct-form-control-radius);background:var(--woct-form-surface);color:var(--woct-form-text);font:inherit;font-weight:400;min-height:42px;box-shadow:none}
+.wocet-submission-form input::placeholder,.wocet-submission-form textarea::placeholder{color:var(--woct-form-muted);opacity:.8}
+.wocet-submission-form textarea{resize:vertical}
+.wocet-submission-form input[type=file]::file-selector-button{border:1px solid var(--woct-form-border);border-radius:var(--woct-form-control-radius);background:var(--woct-form-bg);color:var(--woct-form-text);padding:4px 8px;margin-inline-end:8px;cursor:pointer;font:inherit}
+.wocet-submission-form small{display:block;font-size:var(--woct-footer-size,12px);color:var(--woct-form-muted);margin-top:5px}
+.wocet-submission-stars{border:0;margin:0;padding:0;display:flex;gap:8px;min-width:0}
+.wocet-submission-stars legend{margin:0 0 8px;padding:0}
+.wocet-submission-stars label{position:relative;cursor:pointer;font-size:clamp(24px,calc(var(--woct-star-size,15px) * 2),36px);color:var(--woct-unfilled,#94a3b8);line-height:1.2}
+.wocet-submission-stars label.is-filled{color:var(--woct-star,#a16207)}
+.wocet-submission-stars input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer;margin:0}
+.wocet-submission-stars label:focus-within{outline:2px solid var(--woct-form-accent);border-radius:4px}
+.wocet-submission-consent{display:flex;align-items:flex-start;gap:9px;line-height:1.5}.wocet-submission-consent input{margin-top:3px;flex:none;accent-color:var(--woct-form-accent)}
+.wocet-submission-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.wocet-submission-submit{border:1px solid var(--woct-form-accent)!important;border-radius:var(--woct-form-control-radius)!important;background:var(--woct-form-accent)!important;color:var(--woct-form-button-text,#fff)!important;font:inherit;font-weight:700;padding:13px!important;cursor:pointer;min-height:44px}
+.wocet-submission-submit:disabled{opacity:.55;cursor:wait}
+.wocet-submission-dialog[data-preview="1"] .wocet-submission-submit:disabled{opacity:1;cursor:not-allowed}
+.wocet-submission-dialog .wocet-submission-status{margin:0;color:#b91c1c}
+.wocet-submission-dialog[data-scheme="dark"] .wocet-submission-status{color:#fca5a5}
+.wocet-submission-status:empty,.wocet-turnstile:empty{display:none}
+.wocet-submission-dialog .wocet-submission-status.is-success{color:#166534}
+.wocet-submission-dialog[data-scheme="dark"] .wocet-submission-status.is-success{color:#86efac}
+.wocet-submission-note{text-align:center}
+.wocet-submission-dialog .screen-reader-text{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wocet-submission-dialog [hidden]{display:none!important}
+.wocet-submission-confirmation{text-align:center;padding:12px 0 4px}
+.wocet-confirmation-icon{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 16px;border:1px solid var(--woct-form-accent);border-radius:50%;color:var(--woct-form-accent);background:var(--woct-form-surface);font-size:30px}
+.wocet-confirmation-done{width:100%}
+@media(max-width:600px){.wocet-submission-inner{padding:18px}.wocet-auto-inline,.wocet-auto-neighbor{margin:10px 0 0!important}.wocet-leave-testimonial{max-width:100%}.wocet-submission-form label>input:not([type=checkbox]):not([type=radio]),.wocet-submission-form select,.wocet-submission-form textarea{font-size:16px}}

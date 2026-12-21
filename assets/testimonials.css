@@ -1,0 +1,45 @@
+/* WPOneCare Electric Testimonials — deliberately no outer card background or border. */
+.wocet{--wocet-gap:24px;--wocet-desktop:2;--wocet-tablet:1;--wocet-mobile:1;--wocet-pink:#f472b6;--wocet-cyan:#67e8f9;--wocet-muted:#aab3c9;color:inherit;min-width:0}
+.wocet *{box-sizing:border-box}
+.wocet-track{min-width:0}
+.wocet--grid .wocet-track{display:grid;grid-template-columns:repeat(var(--wocet-desktop),minmax(0,1fr));gap:var(--wocet-gap)}
+.wocet--carousel .wocet-track{display:flex;gap:var(--wocet-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:2px}
+.wocet--carousel .wocet-track::-webkit-scrollbar{display:none}
+.wocet--carousel .wocet-item{flex:0 0 calc((100% - (var(--wocet-desktop) - 1)*var(--wocet-gap))/var(--wocet-desktop));scroll-snap-align:start}
+.wocet-item{display:flex;flex-direction:column;min-width:0;min-height:100%;text-align:left;position:relative;color:inherit}
+.wocet-header{display:flex;align-items:flex-start;gap:14px;min-width:0;position:relative;padding-right:35px}
+.wocet-avatar{flex:none;width:56px;height:56px;overflow:hidden;border-radius:50%;background:#2c2343;display:flex;align-items:center;justify-content:center}
+.wocet-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.wocet-avatar svg{width:27px;height:27px;stroke:var(--wocet-pink);fill:none;stroke-width:1.8}
+.wocet-person{flex:1;min-width:0}
+.wocet-name{font-weight:700;color:#fff;line-height:1.35}
+.wocet-position{color:var(--wocet-pink);font-size:.875em;line-height:1.4;margin-top:2px}
+.wocet-rating{display:flex;align-items:center;gap:2px;margin-top:6px}
+.wocet-rating svg{width:15px;height:15px;fill:#535465;stroke:none}
+.wocet-rating svg.is-filled{fill:#fbbf24}
+.wocet-quote{position:absolute;right:0;top:0;width:29px;height:29px;fill:#8746ae;opacity:.65}
+.wocet-review-area{flex:1;min-width:0;margin-top:22px}
+.wocet-review{color:#e6e7f2;line-height:1.65;font-style:italic;white-space:pre-line;overflow-wrap:anywhere}
+.wocet-line-clamp:not(.is-expanded){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--wocet-lines);line-clamp:var(--wocet-lines);overflow:hidden}
+.wocet-readmore{display:inline-block;margin:9px 0 0;padding:2px 0;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--wocet-cyan)!important;font:inherit;font-size:.875em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wocet-readmore:hover{color:var(--wocet-pink)!important}
+.wocet-readmore:focus-visible,.wocet-arrow:focus-visible,.wocet-dot:focus-visible{outline:2px solid var(--wocet-cyan);outline-offset:3px}
+.wocet-footer{border-top:1px solid rgba(159,150,183,.22);margin-top:23px;padding-top:14px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:.76em}
+.wocet-footer-left{color:var(--wocet-muted)}
+.wocet-footer-right{color:var(--wocet-cyan);font-weight:600}
+.wocet-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:24px}
+.wocet-arrow{display:inline-flex!important;align-items:center;justify-content:center;cursor:pointer;flex:none;width:36px;height:36px;border:1px solid rgba(168,85,247,.4)!important;border-radius:50%!important;background:#17182c!important;color:#c084fc!important;padding:7px!important;transition:background .2s ease,transform .2s ease}
+.wocet-arrow:hover{background:#28203f!important;transform:translateY(-2px)}
+.wocet-arrow:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.wocet-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wocet-dots{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}
+.wocet-dot{width:8px;height:8px;border:0!important;border-radius:999px!important;background:#56516c!important;padding:0!important;cursor:pointer;transition:width .2s ease,background .2s ease}
+.wocet-dot[aria-current="true"]{width:25px;background:#c084fc!important}
+@media(max-width:1024px){.wocet--grid .wocet-track{grid-template-columns:repeat(var(--wocet-tablet),minmax(0,1fr))}.wocet--carousel .wocet-item{flex-basis:calc((100% - (var(--wocet-tablet) - 1)*var(--wocet-gap))/var(--wocet-tablet))}}
+@media(max-width:767px){.wocet--grid .wocet-track{grid-template-columns:repeat(var(--wocet-mobile),minmax(0,1fr))}.wocet--carousel .wocet-item{flex-basis:calc((100% - (var(--wocet-mobile) - 1)*var(--wocet-gap))/var(--wocet-mobile))}.wocet-header{gap:10px}.wocet-avatar{width:48px;height:48px}.wocet-footer{gap:5px}.wocet-review-area{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.wocet--carousel .wocet-track{scroll-behavior:auto}.wocet *{transition:none!important}}
+
+/* Prevent theme-wide button minimum sizes and default SVG dimensions. */
+.wocet .wocet-dot{min-width:0!important;min-height:0!important;max-width:none;flex:none;box-shadow:none!important;margin:0}
+.wocet .wocet-arrow{min-width:0!important;min-height:0!important;flex:none}
+.wocet-avatar svg,.wocet-rating svg,.wocet-quote,.wocet-arrow svg{flex:none}
